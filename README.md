@@ -34,7 +34,7 @@ const form = HexletCode.formFor(user, { url: '/users' }, (f) => {
 });
 
 console.log(form);
-// <form action="/users" method="post"><label for="name">Name</label><input name="name" type="text" value="rob" class="user-input"><label for="job">Job</label><textarea cols="20" rows="50" name="job">hexlet</textarea><input type="submit" value="Save user"></form>
+// <form method="post" action="/users"><label for="name">Name</label><input name="name" type="text" value="rob" class="user-input"><label for="job">Job</label><textarea cols="20" rows="50" name="job">hexlet</textarea><input type="submit" value="Save user"></form>
 ```
 
 ---

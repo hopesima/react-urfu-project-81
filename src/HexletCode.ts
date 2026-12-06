@@ -1,7 +1,13 @@
 import Tag from './Tag.js';
 
 type FormOptions = { url?: string; method?: string };
-type InputOptions = Record<string, string | number>;
+type HtmlAttributes = Record<string, string | number>;
+type InputOptions = {
+  as?: string;
+  label?: string;
+  labelHtml?: HtmlAttributes;
+  [key: string]: string | number | HtmlAttributes | undefined;
+};
 
 class FormBuilder {
   private readonly fields: Tag[] = [];
@@ -13,18 +19,24 @@ class FormBuilder {
       throw new Error(`Field '${name}' does not exist in the template.`);
     }
 
-    const { as, ...attributes } = options;
+    const { as, label, labelHtml, ...attributes } = options;
+    const fieldAttributes: HtmlAttributes = {};
+    for (const [key, attributeValue] of Object.entries(attributes)) {
+      if (typeof attributeValue === 'string' || typeof attributeValue === 'number') {
+        fieldAttributes[key] = attributeValue;
+      }
+    }
     const value = String(this.template[name]);
-    const labelText = name.charAt(0).toUpperCase() + name.slice(1);
-    this.fields.push(new Tag('label', { for: name }, labelText));
+    const labelText = label ?? name.charAt(0).toUpperCase() + name.slice(1);
+    this.fields.push(new Tag('label', { for: name, ...labelHtml }, labelText));
 
     if (as === 'textarea') {
-      const field = new Tag('textarea', { cols: 20, rows: 40, name, ...attributes }, value);
+      const field = new Tag('textarea', { cols: 20, rows: 40, name, ...fieldAttributes }, value);
       this.fields.push(field);
       return;
     }
 
-    const field = new Tag('input', { name, type: 'text', value, ...attributes });
+    const field = new Tag('input', { name, type: 'text', value, ...fieldAttributes });
     this.fields.push(field);
   }
 
@@ -48,7 +60,7 @@ class HexletCode {
 
     const formTag = new Tag(
       'form',
-      { action: options.url ?? '#', method: options.method ?? 'post' },
+      { method: options.method ?? 'post', action: options.url ?? '#' },
       builder.toString(),
     );
     return formTag.toString();

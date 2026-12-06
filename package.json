@@ -1,8 +1,9 @@
-
 {
   "name": "@hexlet/code",
   "version": "1.0.0",
   "description": "HTML form generator",
+  "license": "ISC",
+  "author": "",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -14,12 +15,18 @@
   },
   "scripts": {
     "build": "tsc",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "lint": "oxlint && oxfmt --check",
+    "lint-fix": "oxfmt && oxlint --fix",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test-coverage": "vitest run --coverage"
   },
-  "author": "",
-  "license": "ISC",
   "devDependencies": {
     "@types/node": "^26.6.11",
-    "typescript": "^7.0.2"
+    "@vitest/coverage-v8": "^4.1.12",
+    "oxfmt": "^0.81.0",
+    "oxlint": "^1.96.0",
+    "typescript": "^7.0.2",
+    "vitest": "^4.1.12"
   }
 }

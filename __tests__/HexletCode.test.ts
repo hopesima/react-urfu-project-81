@@ -15,4 +15,44 @@ describe('HexletCode.formFor', () => {
 
     expect(form).toBe('<form action="/users" method="post"></form>');
   });
+
+  it('creates text inputs and textareas from template fields', () => {
+    const form = HexletCode.formFor(template, { method: 'post' }, (f) => {
+      f.input('name');
+      f.input('job', { as: 'textarea' });
+    });
+
+    expect(form).toBe(
+      '<form action="#" method="post"><input name="name" type="text" value="rob"><textarea cols="20" rows="40" name="job">hexlet</textarea></form>',
+    );
+  });
+
+  it('adds custom attributes to a text input', () => {
+    const form = HexletCode.formFor(template, {}, (f) => {
+      f.input('name', { class: 'user-input' });
+      f.input('job');
+    });
+
+    expect(form).toBe(
+      '<form action="#" method="post"><input name="name" type="text" value="rob" class="user-input"><input name="job" type="text" value="hexlet"></form>',
+    );
+  });
+
+  it('overrides default textarea dimensions', () => {
+    const form = HexletCode.formFor(template, { url: '#' }, (f) => {
+      f.input('job', { as: 'textarea', rows: 50, cols: 50 });
+    });
+
+    expect(form).toBe(
+      '<form action="#" method="post"><textarea cols="50" rows="50" name="job">hexlet</textarea></form>',
+    );
+  });
+
+  it('rejects a field missing from the template', () => {
+    expect(() =>
+      HexletCode.formFor(template, { url: '/users' }, (f) => {
+        f.input('age');
+      }),
+    ).toThrow("Field 'age' does not exist in the template.");
+  });
 });

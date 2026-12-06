@@ -1,4 +1,4 @@
-type Attributes = Record<string, string>;
+type Attributes = Record<string, string | number>;
 
 const VOID_TAGS = new Set([
   'area',

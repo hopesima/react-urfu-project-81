@@ -23,7 +23,18 @@ cd react-urfu-project-81
 
 ## Использование
 
-<!-- Добавьте примеры запуска и запись asciinema — именно это смотрит работодатель -->
+```javascript
+import HexletCode from '@hexlet/code';
+
+const user = { name: 'rob', job: 'hexlet' };
+const form = HexletCode.formFor(user, { url: '/users' }, (f) => {
+  f.input('name', { class: 'user-input' });
+  f.input('job', { as: 'textarea', rows: 50 });
+});
+
+console.log(form);
+// <form action="/users" method="post"><input name="name" type="text" value="rob" class="user-input"><textarea cols="20" rows="50" name="job">hexlet</textarea></form>
+```
 
 ---
 
